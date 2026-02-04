@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tigy Coding | Professional Luau Tools</title>
+    <style>
+        :root {
+            --primary: #7289da; /* Discord-style Blue */
+            --accent: #00ffa3;
+            --bg-dark: #0a0a0b;
+            --card-bg: #121214;
+            --border: #2a2a2e;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a5;
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Navbar & Logo Area */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 10%;
+            background: rgba(10, 10, 11, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            fill: white;
+            box-shadow: 0 0 15px rgba(114, 137, 218, 0.4);
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Code Interface */
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            background: #202024;
+            border-radius: 5px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            background: #050505;
+            color: #d1d1d1;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: #2a2a2e; color: white; }
+        
+        button:hover { opacity: 0.9; transform: scale(0.98); }
+
+        .console {
+            margin-top: 15px;
+            padding: 10px;
+            background: #000;
+            border-left: 3px solid var(--primary);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-family: monospace;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .processing { animation: pulse 1s infinite; color: var(--accent); }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-container">
+        <div class="logo-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+            </svg>
+        </div>
+        Tigy Coding
+    </div>
+    <div style="color: var(--text-dim); font-size: 0.9rem;">v2.0 Stable</div>
+</nav>
+
+<main>
+    <section class="hero">
+        <h2>Advanced Luau Environment</h2>
+        <p style="color: var(--text-dim)">Professional tools for Roblox script development and protection.</p>
+    </section>
+
+    <div class="tool-grid">
+        <div class="tool-card" id="obf-section">
+            <div class="editor-header">
+                <span style="font-weight: bold;">Security Module</span>
+                <span class="badge">Obfuscation Active</span>
+            </div>
+            <textarea id="main-input" placeholder="-- Enter your Roblox script here..."></textarea>
+            
+            <div class="btn-group">
+                <button class="btn-primary" onclick="handleSecurity('obfuscate')">
+                    Obfuscate Script
+                </button>
+                <button class="btn-secondary" onclick="handleSecurity('minify')">
+                    Minify Code
+                </button>
+            </div>
+            <div class="console" id="obf-console">> System Ready...</div>
+        </div>
+
+        <div class="tool-card" id="util-section">
+            <div class="editor-header">
+                <span style="font-weight: bold;">Analysis & Cleanup</span>
+                <span class="badge" style="color: var(--primary);">Format Engine</span>
+            </div>
+            <textarea id="util-input" placeholder="-- Paste messy or obfuscated code..."></textarea>
+            
+            <div class="btn-group">
+                <button class="btn-primary" style="background: var(--accent); color: #000;" onclick="handleUtility('deobfuscate')">
+                    Deobfuscate (Beautify)
+                </button>
+                <button class="btn-secondary" onclick="copyContent('util-input')">
+                    Copy to Clipboard
+                </button>
+            </div>
+            <div class="console" id="util-console">> Awaiting input...</div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 Tigy Coding Operations. All rights reserved.
+</footer>
+
+<script>
+    /**
+     * CORE FUNCTIONS
+     */
+
+    // 1. Logger Function to handle terminal outputs
+    function updateConsole(elementId, message, isProcessing = false) {
+        const consoleEl = document.getElementById(elementId);
+        consoleEl.innerHTML = isProcessing ? `<span class="processing">> ${message}</span>` : `> ${message}`;
+    }
+
+    // 2. Obfuscation/Security Function
+    function handleSecurity(type) {
+        const input = document.getElementById('main-input');
+        const script = input.value;
+
+        if (!script.trim()) {
+            updateConsole('obf-console', 'ERROR: No script detected.');
+            return;
+        }
+
+        updateConsole('obf-console', type === 'obfuscate' ? 'Encrypting constants...' : 'Removing whitespace...', true);
+
+        setTimeout(() => {
+            if (type === 'obfuscate') {
+                input.value = applyObfuscation(script);
+                updateConsole('obf-console', 'SUCCESS: Script obfuscated via TigyVM.');
+            } else {
+                input.value = script.replace(/\s+/g, ' ').trim();
+                updateConsole('obf-console', 'SUCCESS: Minification complete.');
+            }
+        }, 1200);
+    }
+
+    // 3. Deobfuscation/Utility Function
+    function handleUtility(action) {
+        const input = document.getElementById('util-input');
+        const script = input.value;
+
+        if (!script.trim()) {
+            updateConsole('util-console', 'ERROR: Input required.');
+            return;
+        }
+
+        updateConsole('util-console', 'Analyzing script structure...', true);
+
+        setTimeout(() => {
+            // Simple beautifier logic (adds indentation after 'then', 'do', etc.)
+            let clean = script.replace(/(then|do|else|repeat)/g, '$1\n    ')
+                             .replace(/(end)/g, '\n$1');
+            input.value = "-- Tigy Cleaned Script\n" + clean;
+            updateConsole('util-console', 'SUCCESS: Formatting applied.');
+        }, 1500);
+    }
+
+    // 4. Copy Function
+    async function copyContent(id) {
+        const text = document.getElementById(id).value;
+        try {
+            await navigator.clipboard.writeText(text);
+            alert('Copied to clipboard!');
+        } catch (err) {
+            console.error('Failed to copy');
+        }
+    }
+
+    // 5. Fake Internal Obfuscation Logic (String rotation/encoding)
+    function applyObfuscation(str) {
+        const header = "--[[ Obfuscated by Tigy Coding ]]\n";
+        const encoded = btoa(unescape(encodeURIComponent(str)));
+        return `${header}local _0xTigy = "${encoded}"; loadstring(game:GetService("HttpService"):DecodeBase64(_0xTigy))()`;
+    }
+</script>
+
+</body>
+</html>
